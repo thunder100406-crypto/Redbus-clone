@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - BusGo Pro</title>
+
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-bus"></i>
+        BusGo<span>Admin</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Back to Public Site</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div style="background: var(--secondary); color: white; padding: 6rem 0 2rem;">
+    <div class="container">
+      <span class="badge badge-warning" style="margin-bottom: 0.4rem;">System Admin Portal</span>
+      <h1 style="font-size: 1.8rem; color: white;">Fleet Operations & Financial Analytics</h1>
+    </div>
+  </div>
+
+  <section style="padding: 3rem 0; background: var(--bg-main);">
+    <div class="container">
+      
+      <!-- Metrics Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+        
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">TOTAL REVENUE</span>
+            <i class="fa-solid fa-coins" style="color: var(--success); font-size: 1.4rem;"></i>
+          </div>
+          <h2 style="font-size: 1.8rem; font-weight: 800;">₹32.5 Lakhs</h2>
+          <span style="font-size: 0.78rem; color: var(--success); font-weight: 700;">+14.2% from last month</span>
+        </div>
+
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">ACTIVE BUSES</span>
+            <i class="fa-solid fa-bus-simple" style="color: var(--primary); font-size: 1.4rem;"></i>
+          </div>
+          <h2 style="font-size: 1.8rem; font-weight: 800;">3,540</h2>
+          <span style="font-size: 0.78rem; color: var(--info); font-weight: 700;">100% Operational Fleet</span>
+        </div>
+
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">TODAY'S BOOKINGS</span>
+            <i class="fa-solid fa-ticket" style="color: var(--accent); font-size: 1.4rem;"></i>
+          </div>
+          <h2 style="font-size: 1.8rem; font-weight: 800;">1,420</h2>
+          <span style="font-size: 0.78rem; color: var(--success); font-weight: 700;">+8.5% peak weekend</span>
+        </div>
+
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">SYSTEM HEALTH</span>
+            <i class="fa-solid fa-server" style="color: var(--warning); font-size: 1.4rem;"></i>
+          </div>
+          <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--success);">99.98%</h2>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">API Latency: 24ms</span>
+        </div>
+
+      </div>
+
+      <!-- Analytics Charts Section -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+        
+        <div class="glass-card" style="padding: 1.8rem;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-chart-line" style="color: var(--primary);"></i> Monthly Revenue Trend</h3>
+          <canvas id="admin-revenue-chart" height="200"></canvas>
+        </div>
+
+        <div class="glass-card" style="padding: 1.8rem;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-chart-bar" style="color: var(--secondary);"></i> Popular Route Demand</h3>
+          <canvas id="admin-routes-chart" height="200"></canvas>
+        </div>
+
+      </div>
+
+      <!-- Operational Tables -->
+      <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+          <h3 style="font-size: 1.2rem;"><i class="fa-solid fa-bus" style="color: var(--primary);"></i> Active Fleet Schedule</h3>
+          <button onclick="showToast('Add Bus Modal Opened', 'info');" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add New Bus</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+            <thead>
+              <tr style="background: var(--bg-input); text-align: left; color: var(--text-muted);">
+                <th style="padding: 0.8rem;">Bus ID</th>
+                <th style="padding: 0.8rem;">Bus Name / Operator</th>
+                <th style="padding: 0.8rem;">Route</th>
+                <th style="padding: 0.8rem;">Type</th>
+                <th style="padding: 0.8rem;">Base Fare</th>
+                <th style="padding: 0.8rem; text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-buses-tbody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Transactions Table -->
+      <div class="glass-card" style="padding: 2rem;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem;"><i class="fa-solid fa-receipt" style="color: var(--secondary);"></i> Recent System Bookings</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+            <thead>
+              <tr style="background: var(--bg-input); text-align: left; color: var(--text-muted);">
+                <th style="padding: 0.8rem;">Booking ID</th>
+                <th style="padding: 0.8rem;">User Name</th>
+                <th style="padding: 0.8rem;">Route</th>
+                <th style="padding: 0.8rem;">Date</th>
+                <th style="padding: 0.8rem;">Amount</th>
+                <th style="padding: 0.8rem;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-tbody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

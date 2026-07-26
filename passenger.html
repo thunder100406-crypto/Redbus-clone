@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Details - BusGo Pro</title>
+
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-bus"></i>
+        BusGo<span>Pro</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div style="background: var(--secondary); color: white; padding: 6rem 0 2rem;">
+    <div class="container">
+      <h1 style="font-size: 1.8rem; color: white;">Passenger Information</h1>
+      <p style="color: #94A3B8;">Please enter ticket holder details as on Government Photo ID</p>
+    </div>
+  </div>
+
+  <section style="padding: 3rem 0; background: var(--bg-main);">
+    <div class="container" style="display: grid; grid-template-columns: 1fr 340px; gap: 2rem;">
+      
+      <!-- Left: Passenger Form -->
+      <main>
+        
+        <!-- Dynamic Passenger Inputs per seat -->
+        <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fa-solid fa-user-group" style="color: var(--primary);"></i> Passenger Details
+          </h3>
+
+          <div id="passenger-inputs-wrapper" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Rendered by JS based on selected seats -->
+          </div>
+        </div>
+
+        <!-- Contact Information Card -->
+        <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fa-solid fa-envelope" style="color: var(--primary);"></i> Contact Information
+          </h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Your ticket details & live GPS tracking link will be sent to these details.</p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-at input-icon"></i>
+                <input type="email" id="contact-email" class="form-control" value="alex.morgan@busgo.pro" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" id="contact-phone" class="form-control" value="+91 98765 43210" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GST & Offers Card -->
+        <div class="glass-card" style="padding: 2rem;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fa-solid fa-ticket" style="color: var(--primary);"></i> Apply Coupon / Promo Code
+          </h3>
+
+          <div style="display: flex; gap: 0.8rem; margin-bottom: 1rem;">
+            <input type="text" id="coupon-input" class="form-control" placeholder="Enter Code e.g. BUSGO20" style="text-transform: uppercase;">
+            <button type="button" id="apply-coupon-btn" class="btn btn-secondary">Apply</button>
+          </div>
+
+          <p id="coupon-message" style="font-size: 0.85rem; font-weight: 700; color: var(--success);"></p>
+        </div>
+
+      </main>
+
+      <!-- Right: Summary Sidebar -->
+      <aside class="glass-card" style="padding: 1.8rem; height: fit-content;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">Fare Breakdown</h3>
+
+        <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.92rem; margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--text-muted);">Base Ticket Price:</span>
+            <span id="fare-base-price" style="font-weight: 700;">₹0</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--text-muted);">GST & Taxes (5%):</span>
+            <span id="fare-tax-price" style="font-weight: 700;">₹0</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; color: var(--success);">
+            <span>Discount Applied:</span>
+            <span id="fare-discount-price" style="font-weight: 700;">-₹0</span>
+          </div>
+
+          <div style="border-top: 1px dashed var(--border-color); padding-top: 0.8rem; display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800;">
+            <span>Final Payable:</span>
+            <span id="fare-total-price" style="color: var(--primary);">₹0</span>
+          </div>
+        </div>
+
+        <button id="proceed-to-pay-btn" class="btn btn-primary" style="width: 100%;">
+          Proceed to Payment <i class="fa-solid fa-credit-card"></i>
+        </button>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const draftData = JSON.parse(localStorage.getItem("busgo_draft_booking") || "{}");
+      if (!draftData.seats || draftData.seats.length === 0) {
+        showToast("No seats selected. Redirecting to search...", "warning");
+        setTimeout(() => window.location.href = "search.html", 1500);
+        return;
+      }
+
+      const wrapper = document.getElementById("passenger-inputs-wrapper");
+      wrapper.innerHTML = draftData.seats.map((seatId, idx) => `
+        <div style="padding: 1.2rem; background: var(--bg-input); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem; color: var(--primary);">Passenger ${idx + 1} (Seat ${seatId})</h4>
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.8rem;">
+            <input type="text" class="form-control passenger-name" placeholder="Full Name" value="Passenger ${idx + 1}" required>
+            <input type="number" class="form-control passenger-age" placeholder="Age" value="25" min="1" max="99" required>
+            <select class="form-control passenger-gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+
+      // Pricing Logic
+      let basePrice = draftData.basePrice || 1250;
+      let tax = Math.round(basePrice * 0.05);
+      let discount = 0;
+
+      function updateFareSummary() {
+        const total = basePrice + tax - discount;
+        document.getElementById("fare-base-price").textContent = formatCurrency(basePrice);
+        document.getElementById("fare-tax-price").textContent = formatCurrency(tax);
+        document.getElementById("fare-discount-price").textContent = formatCurrency(discount);
+        document.getElementById("fare-total-price").textContent = formatCurrency(total);
+
+        // Store updated draft
+        draftData.finalAmount = total;
+        draftData.discount = discount;
+        localStorage.setItem("busgo_draft_booking", JSON.stringify(draftData));
+      }
+
+      updateFareSummary();
+
+      // Coupon Application Engine
+      const couponBtn = document.getElementById("apply-coupon-btn");
+      const couponInput = document.getElementById("coupon-input");
+      const couponMsg = document.getElementById("coupon-message");
+
+      if (couponBtn) {
+        couponBtn.addEventListener("click", () => {
+          const code = couponInput.value.trim().toUpperCase();
+          if (code === "BUSGO20") {
+            discount = Math.round(basePrice * 0.20);
+            couponMsg.textContent = "Coupon 'BUSGO20' Applied! 20% discount saved.";
+            showToast("20% Discount Applied!", "success");
+          } else if (code === "FESTIVE300") {
+            discount = 300;
+            couponMsg.textContent = "Coupon 'FESTIVE300' Applied! ₹300 saved.";
+            showToast("₹300 Discount Applied!", "success");
+          } else {
+            showToast("Invalid Coupon Code", "error");
+            couponMsg.textContent = "";
+          }
+          updateFareSummary();
+        });
+      }
+
+      // Proceed to Pay Handler
+      const payBtn = document.getElementById("proceed-to-pay-btn");
+      if (payBtn) {
+        payBtn.addEventListener("click", () => {
+          // Gather Passengers Info
+          const names = document.querySelectorAll(".passenger-name");
+          const ages = document.querySelectorAll(".passenger-age");
+          const genders = document.querySelectorAll(".passenger-gender");
+
+          const passengersList = [];
+          names.forEach((el, i) => {
+            passengersList.push({
+              name: el.value.trim() || `Passenger ${i+1}`,
+              age: ages[i].value,
+              gender: genders[i].value
+            });
+          });
+
+          draftData.passengers = passengersList;
+          draftData.contactEmail = document.getElementById("contact-email").value;
+          draftData.contactPhone = document.getElementById("contact-phone").value;
+          localStorage.setItem("busgo_draft_booking", JSON.stringify(draftData));
+
+          window.location.href = "payment.html";
+        });
+      }
+    });
+  </script>
+</body>
+</html>
