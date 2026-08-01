@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Bus Location Tracker - Bus Ticket Booker</title>
+
+  <!-- PWA & Meta Tags -->
+  <meta name="description" content="Track your bus live location, GPS coordinates, real-time speed, arrival ETA at your area boarding stop, and driver contact.">
+
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    #bus-live-map {
+      width: 100%;
+      height: 480px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      z-index: 1;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(230, 57, 70, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-bus"></i>
+        Bus Ticket <span>Booker</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="search.html" class="nav-link">Buses</a>
+        <a href="area-buses.html" class="nav-link">Area Buses</a>
+        <a href="bus-location.html" class="nav-link active"><i class="fa-solid fa-location-dot"></i> Live Location</a>
+        <a href="bookings.html" class="nav-link">My Bookings</a>
+      </div>
+
+      <div class="nav-actions">
+        <select class="select-pill currency-select" title="Change Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+
+        <button class="icon-btn theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Top Hero Header Bar -->
+  <div style="background: linear-gradient(135deg, #1D3557 0%, #0B132B 100%); color: white; padding: 5.5rem 0 2.5rem; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+        <div>
+          <span class="badge badge-success float-elem" style="background: rgba(46,204,113,0.2); color: #2ECC71; border: 1px solid var(--success); margin-bottom: 0.6rem;">
+            <i class="fa-solid fa-satellite-dish fa-spin"></i> Live GPS Telemetry Connected
+          </span>
+          <h1 id="telemetry-bus-name" style="font-size: 2.2rem; color: white; font-weight: 800; margin: 0 0 0.3rem;">
+            Krish Travels Luxury Sleeper
+          </h1>
+          <p id="telemetry-reg-no" style="color: #CBD5E1; font-size: 0.95rem; margin: 0;">
+            Reg: TN 57 AB 8899 | Operator: Krish Travels
+          </p>
+        </div>
+
+        <!-- Bus Selector Input Card -->
+        <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.2); padding: 1.2rem; border-radius: var(--radius-md); min-width: 320px;">
+          <label style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: #E2E8F0; font-weight: 700; display: block; margin-bottom: 0.4rem;">
+            Select Bus to Track Live:
+          </label>
+          <select id="track-bus-select" class="form-control" style="background: rgba(255,255,255,0.95); color: #0F172A; font-weight: 700; padding: 0.6rem 1rem;">
+            <!-- Populated dynamically by bus-location.js -->
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telemetry Metrics Bar -->
+  <section style="background: var(--bg-card); padding: 1.2rem 0; border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; align-items: center;">
+      
+      <!-- Current Speed -->
+      <div style="display: flex; align-items: center; gap: 1rem; padding: 0.6rem; border-right: 1px solid var(--border-color);">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+          <i class="fa-solid fa-gauge-high"></i>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Live Speed</span>
+          <div id="telemetry-speed" style="font-size: 1.35rem; font-weight: 800; color: var(--primary);">62 km/h</div>
+        </div>
+      </div>
+
+      <!-- Current Location Area -->
+      <div style="display: flex; align-items: center; gap: 1rem; padding: 0.6rem; border-right: 1px solid var(--border-color);">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-light); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Current Area</span>
+          <div id="telemetry-area" style="font-size: 1rem; font-weight: 800; color: var(--secondary);">Koyambedu, Chennai</div>
+        </div>
+      </div>
+
+      <!-- Next Boarding Stop ETA -->
+      <div style="display: flex; align-items: center; gap: 1rem; padding: 0.6rem; border-right: 1px solid var(--border-color);">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Next Stop ETA</span>
+          <div id="telemetry-eta" style="font-size: 0.95rem; font-weight: 800; color: var(--success);">Guindy in 25 mins</div>
+        </div>
+      </div>
+
+      <!-- Status Badge & CTA -->
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.8rem;">
+        <span id="telemetry-status" class="badge badge-success" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;">In Transit</span>
+        <button type="button" id="share-live-link-btn" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-share-nodes"></i> Share Tracking
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Map & Progress Section -->
+  <section style="padding: 2.5rem 0; background: var(--bg-main);">
+    <div class="container" style="display: grid; grid-template-columns: 1.8fr 1fr; gap: 2rem;">
+
+      <!-- Left Column: Interactive Map -->
+      <div>
+        <div class="glass-card" style="padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+            <h3 style="font-size: 1.15rem; color: var(--secondary); font-weight: 800; margin: 0;">
+              <i class="fa-solid fa-map-location-dot" style="color: var(--primary);"></i> Live Route & Vehicle Position
+            </h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-rotate fa-spin"></i> Updating every 4s</span>
+          </div>
+
+          <!-- Leaflet Container -->
+          <div id="bus-live-map"></div>
+        </div>
+
+        <!-- Driver Info Card -->
+        <div class="glass-card" style="padding: 1.5rem; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem;">
+          <div style="display: flex; align-items: center; gap: 1.2rem;">
+            <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--secondary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">
+              <i class="fa-solid fa-id-badge"></i>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Assigned Driver</div>
+              <h4 id="driver-name" style="font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin: 0;">R. Selvaraj</h4>
+              <span id="driver-exp" style="font-size: 0.8rem; color: var(--success); font-weight: 700;">12 Years Experience • 4.9 ★</span>
+            </div>
+          </div>
+
+          <a id="driver-phone" href="tel:+919876543210" class="btn btn-primary btn-sm" style="box-shadow: 0 4px 12px var(--primary-glow);">
+            <i class="fa-solid fa-phone"></i> Call Driver
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Stop Progress Timeline -->
+      <aside>
+        <div class="glass-card" style="padding: 1.6rem; border-radius: var(--radius-lg);">
+          <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem; margin-bottom: 1.4rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin: 0;">
+              <i class="fa-solid fa-route" style="color: var(--primary);"></i> Route Timeline
+            </h3>
+            <p id="telemetry-route" style="font-size: 0.85rem; color: var(--text-muted); margin: 0.2rem 0 0;">
+              Chennai ➔ Dindigul
+            </p>
+          </div>
+
+          <!-- Timeline Container -->
+          <div id="bus-timeline-list">
+            <!-- Rendered by bus-location.js -->
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: #0B132B; color: #94A3B8; padding: 3rem 0; border-top: 1px solid #1E293B;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <a href="index.html" class="brand-logo" style="color: white; font-size: 1.3rem;">
+          <i class="fa-solid fa-bus"></i> Bus Ticket <span>Booker</span>
+        </a>
+        <p style="font-size: 0.85rem; margin-top: 0.4rem; color: #64748B;">© 2026 Bus Ticket Booker. All rights reserved.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; font-size: 0.9rem;">
+        <a href="index.html" style="color: #94A3B8; text-decoration: none;">Home</a>
+        <a href="area-buses.html" style="color: #94A3B8; text-decoration: none;">Area Buses</a>
+        <a href="bus-location.html" style="color: #94A3B8; text-decoration: none;">Live Location</a>
+        <a href="contact.html" style="color: #94A3B8; text-decoration: none;">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/bus-location.js"></script>
+</body>
+</html>

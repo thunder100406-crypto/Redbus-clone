@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Ticket & Live Bus Tracking - BusGo Pro</title>
+  <title>E-Ticket & Live Bus Tracking - Bus Ticket Booker</title>
 
   <!-- Font Awesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -28,7 +28,7 @@
     <div class="container navbar-container">
       <a href="index.html" class="brand-logo">
         <i class="fa-solid fa-bus"></i>
-        BusGo<span>Pro</span>
+        Bus Ticket <span>Booker</span>
       </a>
 
       <div class="nav-links">
@@ -193,7 +193,7 @@
       if (qrBox && window.QRCode) {
         qrBox.innerHTML = "";
         new QRCode(qrBox, {
-          text: `BUSGO-TICKET-${ticket.bookingId || 'BGO-884920'}`,
+          text: `BOOKER-TICKET-${ticket.bookingId || 'BGO-884920'}`,
           width: 90,
           height: 90
         });

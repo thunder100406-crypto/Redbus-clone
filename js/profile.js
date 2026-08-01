@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BUSGO PRO - USER PROFILE & BOOKINGS ENGINE
+   BUS TICKET BOOKER - USER PROFILE & BOOKINGS ENGINE
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const rewardsEl = document.getElementById("profile-rewards-points");
 
   if (nameEl) nameEl.textContent = user.name || "Alex Morgan";
-  if (emailEl) emailEl.textContent = user.email || "alex.morgan@busgo.pro";
+  if (emailEl) emailEl.textContent = user.email || "alex.morgan@busticketbooker.com";
   if (walletEl) walletEl.textContent = formatCurrency(user.wallet || 1500);
   if (rewardsEl) rewardsEl.textContent = user.rewards || 350;
 
@@ -67,7 +67,7 @@ function renderUserBookings(bookings) {
 }
 
 function cancelBooking(id) {
-  if (confirm(`Are you sure you want to cancel booking ${id}? A 100% refund of base fare will be added to your BusGo Wallet.`)) {
+  if (confirm(`Are you sure you want to cancel booking ${id}? A 100% refund of base fare will be added to your Bus Ticket Booker Wallet.`)) {
     let bookings = JSON.parse(localStorage.getItem("busgo_bookings") || "[]");
     let user = JSON.parse(localStorage.getItem("busgo_user") || "{}");
 

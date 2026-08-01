@@ -1,4 +1,4 @@
-const CACHE_NAME = 'busgo-pro-v1';
+const CACHE_NAME = 'bus-ticket-booker-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

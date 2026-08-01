@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Buses & Tamil Nadu Express Network - Bus Ticket Booker</title>
+
+  <!-- PWA & Meta Tags -->
+  <meta name="description" content="Explore all bus fleets, routes, and departure schedules across 48+ cities, districts, and tourist destinations in Tamil Nadu.">
+
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .area-chip {
+      background: var(--bg-card);
+      color: var(--text-dark);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .area-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .area-chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+    .area-bus-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-color: var(--primary-light) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-bus"></i>
+        Bus Ticket <span>Booker</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="all-buses.html" class="nav-link active"><i class="fa-solid fa-bus-simple"></i> All Buses TN</a>
+        <a href="area-buses.html" class="nav-link">Area Buses</a>
+        <a href="route-options.html" class="nav-link">Route Options</a>
+        <a href="bus-location.html" class="nav-link">Live Location</a>
+        <a href="bookings.html" class="nav-link">My Bookings</a>
+      </div>
+
+      <div class="nav-actions">
+        <select class="select-pill currency-select" title="Change Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+
+        <button class="icon-btn theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Top Hero Header Bar -->
+  <div style="background: linear-gradient(135deg, #1D3557 0%, #0B132B 100%); color: white; padding: 5.5rem 0 3rem; border-bottom: 1px solid var(--border-color); position: relative; overflow: hidden;">
+    <div class="container" style="position: relative; z-index: 2;">
+      
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.8rem;">
+        <div>
+          <span class="badge badge-primary float-elem" style="background: rgba(230,57,70,0.25); color: #FF4D5A; border: 1px solid var(--primary); margin-bottom: 0.6rem;">
+            <i class="fa-solid fa-map-location-dot"></i> Tamil Nadu Complete Fleet Coverage
+          </span>
+          <h1 style="font-size: 2.4rem; color: white; font-weight: 800; margin: 0 0 0.3rem;">
+            All Buses in Tamil Nadu
+          </h1>
+          <p style="color: #CBD5E1; font-size: 1.05rem; margin: 0;">
+            Browse SETC, TNSTC, and private luxury bus services connecting 48+ cities, districts, & hill stations.
+          </p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(15px); padding: 0.8rem 1.4rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.2);">
+          <span style="font-size: 0.75rem; color: #CBD5E1; text-transform: uppercase; font-weight: 700;">Tamil Nadu Network Coverage</span>
+          <div style="font-size: 1.8rem; font-weight: 800; color: #2ECC71;">48+ Places <span style="font-size: 0.8rem; color: white; font-weight: 600;">Covered</span></div>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar -->
+      <div class="glass-card" style="padding: 1.2rem 1.6rem; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <div style="flex: 1; min-width: 280px;">
+          <input type="text" id="tn-search-input" class="form-control" placeholder="Search any city or operator e.g. Pudukkottai, Madurai, SETC, Parveen..." style="background: rgba(255,255,255,0.95); color: #0F172A; font-weight: 600;">
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: center; font-size: 0.9rem; color: white;">
+          <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+            <input type="checkbox" id="tn-filter-ac"> AC Only
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+            <input type="checkbox" id="tn-filter-sleeper"> Sleeper Only
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tamil Nadu Places Chips Bar -->
+  <div style="background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 1.2rem 0;">
+    <div class="container" style="display: flex; align-items: center; gap: 1rem; overflow-x: auto; padding-bottom: 0.3rem;">
+      <span style="font-weight: 800; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; white-space: nowrap;">
+        <i class="fa-solid fa-city" style="color: var(--primary);"></i> Tamil Nadu Places:
+      </span>
+      <div id="tn-places-chips" style="display: flex; gap: 0.6rem; align-items: center;">
+        <!-- Rendered by js/all-buses.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Feed Section -->
+  <section style="padding: 2.8rem 0; background: var(--bg-main);">
+    <div class="container">
+      
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.8rem; flex-wrap: wrap; gap: 1rem;">
+        <span id="tn-buses-count-label" style="font-weight: 700; color: var(--text-muted);">
+          Showing All Buses
+        </span>
+      </div>
+
+      <!-- Feed Container -->
+      <div id="tn-buses-feed-container">
+        <!-- Rendered by js/all-buses.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: #0B132B; color: #94A3B8; padding: 3rem 0; border-top: 1px solid #1E293B;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <a href="index.html" class="brand-logo" style="color: white; font-size: 1.3rem;">
+          <i class="fa-solid fa-bus"></i> Bus Ticket <span>Booker</span>
+        </a>
+        <p style="font-size: 0.85rem; margin-top: 0.4rem; color: #64748B;">© 2026 Bus Ticket Booker. All rights reserved.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; font-size: 0.9rem;">
+        <a href="index.html" style="color: #94A3B8; text-decoration: none;">Home</a>
+        <a href="all-buses.html" style="color: #94A3B8; text-decoration: none;">All Buses TN</a>
+        <a href="area-buses.html" style="color: #94A3B8; text-decoration: none;">Area Buses</a>
+        <a href="route-options.html" style="color: #94A3B8; text-decoration: none;">Route Options</a>
+        <a href="bus-location.html" style="color: #94A3B8; text-decoration: none;">Live Location</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/all-buses.js"></script>
+</body>
+</html>

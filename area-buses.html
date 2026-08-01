@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buses Available in Your Area - Bus Ticket Booker</title>
+
+  <!-- PWA & Meta Tags -->
+  <meta name="description" content="Discover and book intercity buses departing from or passing through your local area, bus stand, or boarding stop with real-time tracking.">
+
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .area-chip {
+      background: var(--bg-card);
+      color: var(--text-dark);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .area-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .area-chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+    .area-bus-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-color: var(--primary-light) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-bus"></i>
+        Bus Ticket <span>Booker</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="search.html" class="nav-link">Buses</a>
+        <a href="area-buses.html" class="nav-link active"><i class="fa-solid fa-location-crosshairs"></i> Area Buses</a>
+        <a href="offers.html" class="nav-link">Offers</a>
+        <a href="bookings.html" class="nav-link">My Bookings</a>
+      </div>
+
+      <div class="nav-actions">
+        <select class="select-pill currency-select" title="Change Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+
+        <button class="icon-btn theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header Panel -->
+  <div style="background: linear-gradient(135deg, #1D3557 0%, #0B132B 100%); color: white; padding: 5.5rem 0 3rem; border-bottom: 1px solid var(--border-color); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50px; right: -50px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(230,57,70,0.25) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <div style="max-width: 850px; margin-bottom: 2rem;">
+        <span class="badge badge-primary float-elem" style="background: rgba(230,57,70,0.25); color: #FF4D5A; border: 1px solid var(--primary); margin-bottom: 0.8rem;">
+          <i class="fa-solid fa-crosshairs"></i> Live Area Bus Finder
+        </span>
+        <h1 style="font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.8rem; color: white;">
+          Which Buses Are Available in <span style="color: #FF4D5A;">Your Area?</span>
+        </h1>
+        <p style="color: #CBD5E1; font-size: 1.05rem;">
+          Find buses departing or passing through specific localities, bus stands, and boarding hubs near you in real time.
+        </p>
+      </div>
+
+      <!-- Area Search & Location Controls Card -->
+      <div class="glass-card" style="padding: 1.8rem; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-lg);">
+        
+        <div style="display: grid; grid-template-columns: 1.2fr 1.8fr 1.2fr auto; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+          
+          <!-- Select City -->
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="color: #E2E8F0; font-size: 0.85rem;"><i class="fa-solid fa-city"></i> Select City</label>
+            <select id="area-city-select" class="form-control" style="background: rgba(255,255,255,0.95); color: #0F172A; font-weight: 700;">
+              <option value="Chennai">Chennai</option>
+              <option value="Dindigul">Dindigul</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Coimbatore">Coimbatore</option>
+              <option value="Hyderabad">Hyderabad</option>
+            </select>
+          </div>
+
+          <!-- Select Locality / Area -->
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="color: #E2E8F0; font-size: 0.85rem;"><i class="fa-solid fa-location-dot"></i> Select Local Area / Boarding Stop</label>
+            <select id="area-locality-select" class="form-control" style="background: rgba(255,255,255,0.95); color: #0F172A; font-weight: 700;">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Filter Search Box -->
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="color: #E2E8F0; font-size: 0.85rem;"><i class="fa-solid fa-magnifying-glass"></i> Search Operator / Route</label>
+            <input type="text" id="area-search-input" class="form-control" placeholder="e.g. National Travels, AC..." style="background: rgba(255,255,255,0.95); color: #0F172A; font-weight: 600;">
+          </div>
+
+          <!-- Auto-Detect Location CTA -->
+          <button type="button" id="detect-location-btn" class="btn btn-primary" style="height: 48px; white-space: nowrap; box-shadow: 0 4px 14px var(--primary-glow);">
+            <i class="fa-solid fa-location-arrow"></i> Detect My Area
+          </button>
+        </div>
+
+        <!-- Geo Location Status Msg -->
+        <div id="geo-status-msg" style="margin-top: 0.8rem; font-size: 0.85rem; font-weight: 600; color: #CBD5E1;"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Quick Area Pills Bar -->
+  <div style="background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 1.2rem 0; sticky: top;">
+    <div class="container" style="display: flex; align-items: center; gap: 1rem; overflow-x: auto; padding-bottom: 0.3rem;">
+      <span style="font-weight: 800; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; white-space: nowrap;">
+        <i class="fa-solid fa-fire" style="color: var(--primary);"></i> Popular Areas:
+      </span>
+      <div id="area-quick-chips" style="display: flex; gap: 0.6rem; align-items: center;">
+        <!-- Populated by area-buses.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid Section -->
+  <section style="padding: 2.5rem 0; background: var(--bg-main);">
+    <div class="container" style="display: grid; grid-template-columns: 280px 1fr; gap: 2rem;">
+
+      <!-- Sidebar Filters -->
+      <aside class="glass-card" style="padding: 1.5rem; height: fit-content;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;">
+          <h3 style="font-size: 1.1rem; margin: 0;"><i class="fa-solid fa-sliders" style="color: var(--primary);"></i> Filter Area Buses</h3>
+          <button onclick="window.location.reload();" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.6rem; font-size: 0.75rem;">Reset</button>
+        </div>
+
+        <!-- Departure Time Window -->
+        <div style="margin-bottom: 1.5rem;">
+          <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">DEPARTURE TIME SLOT</label>
+          <select id="filter-time-slot" class="form-control" style="font-size: 0.88rem;">
+            <option value="all">Any Time</option>
+            <option value="morning">Morning (6 AM - 12 PM)</option>
+            <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+            <option value="evening">Evening (4 PM - 9 PM)</option>
+            <option value="night">Night (9 PM - 6 AM)</option>
+          </select>
+        </div>
+
+        <!-- Vehicle Type -->
+        <div style="margin-bottom: 1.5rem;">
+          <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.6rem;">VEHICLE TYPE</label>
+          <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem;">
+            <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
+              <input type="checkbox" id="filter-area-ac"> AC Buses Only
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
+              <input type="checkbox" id="filter-area-sleeper"> Sleeper Coaches Only
+            </label>
+          </div>
+        </div>
+
+        <!-- Quick Info Box -->
+        <div style="background: var(--primary-light); border: 1px solid var(--primary-glow); padding: 1rem; border-radius: var(--radius-sm); font-size: 0.82rem; color: var(--text-dark);">
+          <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>Live Guarantee:</strong> All listed buses pass directly through the designated area boarding stop.
+        </div>
+      </aside>
+
+      <!-- Results Main Content -->
+      <main>
+        <!-- Toolbar -->
+        <div class="glass-card" style="padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <span id="area-buses-count" style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted);">
+            Buses Found in Area
+          </span>
+
+          <div style="display: flex; align-items: center; gap: 0.8rem;">
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Sort By:</span>
+            <select id="area-sort-select" class="form-control" style="width: auto; padding: 0.4rem 1rem; font-size: 0.88rem;">
+              <option value="time">Earliest Pickup</option>
+              <option value="cheapest">Cheapest Fare</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Area Buses Cards Container -->
+        <div id="area-bus-results-container">
+          <!-- Populated dynamically by area-buses.js -->
+        </div>
+
+        <!-- Area Boarding Guide Container -->
+        <div id="area-guide-container"></div>
+      </main>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: #0B132B; color: #94A3B8; padding: 3rem 0; border-top: 1px solid #1E293B;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <a href="index.html" class="brand-logo" style="color: white; font-size: 1.3rem;">
+          <i class="fa-solid fa-bus"></i> Bus Ticket <span>Booker</span>
+        </a>
+        <p style="font-size: 0.85rem; margin-top: 0.4rem; color: #64748B;">© 2026 Bus Ticket Booker. All rights reserved.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; font-size: 0.9rem;">
+        <a href="index.html" style="color: #94A3B8; text-decoration: none;">Home</a>
+        <a href="area-buses.html" style="color: #94A3B8; text-decoration: none;">Area Buses</a>
+        <a href="search.html" style="color: #94A3B8; text-decoration: none;">All Routes</a>
+        <a href="contact.html" style="color: #94A3B8; text-decoration: none;">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/area-buses.js"></script>
+</body>
+</html>

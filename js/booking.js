@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BUSGO PRO - INTERACTIVE SEAT SELECTION & BOOKING ENGINE
+   BUS TICKET BOOKER - INTERACTIVE SEAT SELECTION & BOOKING ENGINE
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -101,15 +101,27 @@ function createSeatHTML(seat, price) {
 }
 
 function updateSeatSummary(bus) {
-  const seatsBadge = document.getElementById("selected-seats-badge");
-  const totalPriceEl = document.getElementById("total-seat-price");
-  const continueBtn = document.getElementById("continue-to-passenger-btn");
+  const origPriceEl = document.getElementById("original-seat-price");
+  const savingsBadgeEl = document.getElementById("seat-discount-savings");
 
-  const seatIds = selectedSeats.map(s => s.id);
-  const totalAmount = selectedSeats.reduce((acc, curr) => acc + curr.price, 0);
+  const origPricePerSeat = bus.originalPrice || Math.round(bus.price * 1.25);
+  const totalOriginalAmount = selectedSeats.length * origPricePerSeat;
+  const totalSavings = totalOriginalAmount - totalAmount;
 
   if (seatsBadge) seatsBadge.textContent = seatIds.length ? seatIds.join(", ") : "None";
   if (totalPriceEl) totalPriceEl.textContent = formatCurrency(totalAmount);
+  if (origPriceEl) {
+    origPriceEl.textContent = selectedSeats.length > 0 ? formatCurrency(totalOriginalAmount) : "";
+    origPriceEl.style.display = selectedSeats.length > 0 ? "inline" : "none";
+  }
+  if (savingsBadgeEl) {
+    if (selectedSeats.length > 0 && totalSavings > 0) {
+      savingsBadgeEl.textContent = `Saved ${formatCurrency(totalSavings)}!`;
+      savingsBadgeEl.style.display = "inline-block";
+    } else {
+      savingsBadgeEl.style.display = "none";
+    }
+  }
 
   if (continueBtn) {
     if (selectedSeats.length > 0) {

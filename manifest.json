@@ -1,6 +1,6 @@
 {
-  "name": "BusGo Pro - Premium Bus Ticket Booking",
-  "short_name": "BusGo Pro",
+  "name": "Bus Ticket Booker - Premium Bus Ticket Booking",
+  "short_name": "Bus Ticket Booker",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0B132B",

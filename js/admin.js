@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BUSGO PRO - ADMIN ANALYTICS & FLEET MANAGEMENT ENGINE
+   BUS TICKET BOOKER - ADMIN ANALYTICS & FLEET MANAGEMENT ENGINE
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {

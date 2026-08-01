@@ -1,0 +1,180 @@
+{
+  "buses": [
+    {
+      "busId": "CHE-DIN-001",
+      "busName": "Krish Travels Luxury Sleeper",
+      "operator": "Krish Travels",
+      "registrationNo": "TN 57 AB 8899",
+      "route": "Chennai to Dindigul",
+      "from": "Chennai",
+      "to": "Dindigul",
+      "currentLocation": {
+        "areaName": "Koyambedu Omni Bus Terminus",
+        "city": "Chennai",
+        "landmark": "Near Pillar No. 4, Koyambedu",
+        "lat": 13.0694,
+        "lng": 80.1948,
+        "speedKmPh": 24,
+        "status": "Boarding Passengers"
+      },
+      "nextStop": {
+        "name": "Guindy TVK Estate / Metro",
+        "etaMins": 25,
+        "arrivalTime": "20:10"
+      },
+      "driver": {
+        "name": "R. Selvaraj",
+        "phone": "+91 98765 43210",
+        "rating": 4.9,
+        "experience": "12 Years"
+      },
+      "timeline": [
+        { "stopName": "Koyambedu Omni Bus Terminus", "time": "19:45", "status": "current" },
+        { "stopName": "Guindy Metro / TVK Estate", "time": "20:10", "status": "upcoming" },
+        { "stopName": "Tambaram MEPZ", "time": "20:45", "status": "upcoming" },
+        { "stopName": "Perungalathur Junction", "time": "21:05", "status": "upcoming" },
+        { "stopName": "Tiruchirappalli Bypass", "time": "01:30", "status": "upcoming" },
+        { "stopName": "Dindigul Central Bus Stand", "time": "04:15", "status": "upcoming" }
+      ],
+      "routePolyline": [
+        [13.0694, 80.1948],
+        [13.0067, 80.2020],
+        [12.9249, 80.1000],
+        [12.8986, 80.0817],
+        [10.7905, 78.7047],
+        [10.3673, 77.9803]
+      ]
+    },
+    {
+      "busId": "CHE-DIN-002",
+      "busName": "IntrCity SmartBus Premium",
+      "operator": "IntrCity SmartBus",
+      "registrationNo": "TN 09 CB 4412",
+      "route": "Chennai to Dindigul",
+      "from": "Chennai",
+      "to": "Dindigul",
+      "currentLocation": {
+        "areaName": "Tambaram MEPZ Flyover",
+        "city": "Chennai",
+        "landmark": "GST Road Highway KM 28",
+        "lat": 12.9249,
+        "lng": 80.1000,
+        "speedKmPh": 62,
+        "status": "In Transit - On Time"
+      },
+      "nextStop": {
+        "name": "Perungalathur Bus Stop",
+        "etaMins": 10,
+        "arrivalTime": "20:30"
+      },
+      "driver": {
+        "name": "M. Kumar",
+        "phone": "+91 98410 12345",
+        "rating": 4.8,
+        "experience": "9 Years"
+      },
+      "timeline": [
+        { "stopName": "Koyambedu Omni Bus Terminus", "time": "19:30", "status": "completed" },
+        { "stopName": "Guindy Metro / TVK Estate", "time": "20:00", "status": "completed" },
+        { "stopName": "Tambaram MEPZ", "time": "20:20", "status": "current" },
+        { "stopName": "Perungalathur Junction", "time": "20:30", "status": "upcoming" },
+        { "stopName": "Villupuram Toll", "time": "22:15", "status": "upcoming" },
+        { "stopName": "Dindigul Bypass", "time": "05:40", "status": "upcoming" }
+      ],
+      "routePolyline": [
+        [13.0694, 80.1948],
+        [13.0067, 80.2020],
+        [12.9249, 80.1000],
+        [12.8986, 80.0817],
+        [11.9401, 79.4861],
+        [10.3673, 77.9803]
+      ]
+    },
+    {
+      "busId": "BUS-101",
+      "busName": "IntrCity SmartBus Premium",
+      "operator": "IntrCity SmartBus",
+      "registrationNo": "MH 04 ET 5567",
+      "route": "Mumbai to Goa",
+      "from": "Mumbai",
+      "to": "Goa",
+      "currentLocation": {
+        "areaName": "Dadar TT Circle Asiad Hub",
+        "city": "Mumbai",
+        "landmark": "Near Dr. B.A. Road",
+        "lat": 19.0178,
+        "lng": 72.8478,
+        "speedKmPh": 18,
+        "status": "Boarding"
+      },
+      "nextStop": {
+        "name": "Vashi Highway Plaza",
+        "etaMins": 35,
+        "arrivalTime": "22:05"
+      },
+      "driver": {
+        "name": "Vikram Shinde",
+        "phone": "+91 97654 11223",
+        "rating": 4.7,
+        "experience": "10 Years"
+      },
+      "timeline": [
+        { "stopName": "Borivali East National Park", "time": "20:30", "status": "completed" },
+        { "stopName": "Dadar TT Circle", "time": "21:30", "status": "current" },
+        { "stopName": "Vashi Highway Plaza", "time": "22:05", "status": "upcoming" },
+        { "stopName": "Panvel Kalamboli", "time": "22:40", "status": "upcoming" },
+        { "stopName": "Panaji Bus Stand", "time": "06:30", "status": "upcoming" }
+      ],
+      "routePolyline": [
+        [19.2288, 72.8541],
+        [19.0178, 72.8478],
+        [19.0771, 72.9986],
+        [19.0205, 73.1094],
+        [15.4909, 73.8278]
+      ]
+    },
+    {
+      "busId": "BUS-104",
+      "busName": "KSRTC FlyBus Platinum",
+      "operator": "KSRTC Platinum",
+      "registrationNo": "KA 01 F 9001",
+      "route": "Bengaluru to Hyderabad",
+      "from": "Bengaluru",
+      "to": "Hyderabad",
+      "currentLocation": {
+        "areaName": "Central Silk Board Junction",
+        "city": "Bengaluru",
+        "landmark": "Hosur Road Flyover Ramp",
+        "lat": 12.9172,
+        "lng": 77.6228,
+        "speedKmPh": 45,
+        "status": "In Transit"
+      },
+      "nextStop": {
+        "name": "Electronic City Toll Phase 1",
+        "etaMins": 15,
+        "arrivalTime": "21:00"
+      },
+      "driver": {
+        "name": "Nagaraj Gowda",
+        "phone": "+91 99001 88776",
+        "rating": 4.9,
+        "experience": "14 Years"
+      },
+      "timeline": [
+        { "stopName": "Kempegowda Majestic Terminal", "time": "20:00", "status": "completed" },
+        { "stopName": "Madiwala Police Station", "time": "20:30", "status": "completed" },
+        { "stopName": "Central Silk Board", "time": "20:45", "status": "current" },
+        { "stopName": "Electronic City Toll Phase 1", "time": "21:00", "status": "upcoming" },
+        { "stopName": "Hyderabad MGBS", "time": "06:00", "status": "upcoming" }
+      ],
+      "routePolyline": [
+        [12.9779, 77.5724],
+        [12.9226, 77.6174],
+        [12.9172, 77.6228],
+        [12.8452, 77.6602],
+        [17.3785, 78.4816]
+      ]
+    }
+  ]
+}

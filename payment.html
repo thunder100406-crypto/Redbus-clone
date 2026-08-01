@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment Gateway - BusGo Pro</title>
+  <title>Secure Payment - Bus Ticket Booker</title>
+
+  <!-- PWA & Meta Tags -->
+  <meta name="description" content="Secure payment gateway for bus ticket booking. Pay using UPI, Google Pay, PhonePe, Cards, NetBanking, or Wallet.">
 
   <!-- Font Awesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -14,138 +17,259 @@
   <link rel="stylesheet" href="css/responsive.css">
 
   <style>
-    .pay-tab { padding: 1rem; cursor: pointer; border-bottom: 2px solid transparent; font-weight: 600; color: var(--text-muted); }
-    .pay-tab.active { color: var(--primary); border-color: var(--primary); font-weight: 800; }
+    .pay-tab { 
+      padding: 1.1rem 1.4rem; 
+      cursor: pointer; 
+      border-bottom: 3px solid transparent; 
+      font-weight: 700; 
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.25s ease;
+    }
+    .pay-tab:hover {
+      color: var(--primary);
+    }
+    .pay-tab.active { 
+      color: var(--primary); 
+      border-color: var(--primary); 
+      background: var(--bg-card);
+    }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Sticky Navbar -->
   <nav class="navbar">
     <div class="container navbar-container">
       <a href="index.html" class="brand-logo">
         <i class="fa-solid fa-bus"></i>
-        BusGo<span>Pro</span>
+        Bus Ticket <span>Booker</span>
       </a>
 
-      <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--success); font-weight: 700;">
-        <i class="fa-solid fa-lock"></i> 256-Bit SSL Encrypted
+      <div style="display: flex; align-items: center; gap: 0.6rem; color: var(--success); font-weight: 700; font-size: 0.9rem;">
+        <i class="fa-solid fa-shield-halved" style="font-size: 1.1rem;"></i> 256-Bit Bank Grade SSL Encrypted
       </div>
     </div>
   </nav>
 
-  <div style="background: var(--secondary); color: white; padding: 6rem 0 2rem;">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-      <div>
-        <h1 style="font-size: 1.8rem; color: white;">Checkout & Payment</h1>
-        <p style="color: #94A3B8;">Select your preferred payment option</p>
-      </div>
+  <!-- Top Hero Header Bar -->
+  <div style="background: linear-gradient(135deg, #1D3557 0%, #0B132B 100%); color: white; padding: 5.5rem 0 2.5rem; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div>
+          <span class="badge badge-primary float-elem" style="background: rgba(230,57,70,0.25); color: #FF4D5A; border: 1px solid var(--primary); margin-bottom: 0.6rem;">
+            <i class="fa-solid fa-lock"></i> Safe & Secure Checkout
+          </span>
+          <h1 style="font-size: 2.2rem; color: white; font-weight: 800; margin: 0;">Checkout & Payment</h1>
+          <p style="color: #CBD5E1; font-size: 0.95rem; margin: 0.3rem 0 0;">Complete your payment to generate instant e-ticket</p>
+        </div>
 
-      <div style="text-align: right;">
-        <span style="font-size: 0.85rem; color: #94A3B8;">Amount Payable</span>
-        <h2 id="pay-total-amount" style="color: var(--accent); font-size: 2rem; font-weight: 800;">₹1,250</h2>
+        <div style="text-align: right; background: rgba(255,255,255,0.1); backdrop-filter: blur(15px); padding: 1rem 1.8rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.2);">
+          <span style="font-size: 0.8rem; color: #CBD5E1; text-transform: uppercase; font-weight: 700;">Total Amount Payable</span>
+          <div style="display: flex; align-items: baseline; gap: 0.5rem; justify-content: flex-end;">
+            <span id="pay-original-amount" style="font-size: 1rem; color: #94A3B8; text-decoration: line-through;">₹1,600</span>
+            <h2 id="pay-total-amount" style="color: #FF4D5A; font-size: 2.2rem; font-weight: 800; margin: 0;">₹1,250</h2>
+          </div>
+          <span id="pay-savings-tag" class="badge badge-success" style="font-size: 0.72rem; margin-top: 0.2rem;">You Save ₹350!</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <section style="padding: 3rem 0; background: var(--bg-main);">
-    <div class="container" style="max-width: 800px;">
+  <!-- Main Payment Grid Section -->
+  <section style="padding: 2.8rem 0; background: var(--bg-main);">
+    <div class="container" style="display: grid; grid-template-columns: 1fr 340px; gap: 2rem;">
       
-      <div class="glass-card" style="padding: 0; overflow: hidden;">
-        
-        <!-- Payment Methods Header Tabs -->
-        <div style="display: flex; border-bottom: 1px solid var(--border-color); background: var(--bg-input);">
-          <div class="pay-tab active" data-target="upi-tab"><i class="fa-solid fa-qrcode"></i> UPI & QR Code</div>
-          <div class="pay-tab" data-target="card-tab"><i class="fa-solid fa-credit-card"></i> Card</div>
-          <div class="pay-tab" data-target="net-tab"><i class="fa-solid fa-building-columns"></i> Net Banking</div>
-          <div class="pay-tab" data-target="wallet-tab"><i class="fa-solid fa-wallet"></i> Wallet</div>
-        </div>
-
-        <div style="padding: 2rem;">
+      <!-- Left: Payment Methods Tabs Container -->
+      <main>
+        <div class="glass-card" style="padding: 0; overflow: hidden; border-radius: var(--radius-lg);">
           
-          <!-- UPI Tab Content -->
-          <div id="upi-tab" class="pay-tab-content">
-            <div style="text-align: center; max-width: 400px; margin: 0 auto;">
-              <p style="font-weight: 600; margin-bottom: 1rem;">Scan QR using GPay, PhonePe, or Paytm</p>
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=busgo@pro&pn=BusGoPro" alt="UPI QR" style="margin: 0 auto 1.2rem; border: 4px solid var(--border-color); border-radius: var(--radius-md);">
-              
-              <div class="form-group" style="margin-bottom: 1.5rem;">
-                <input type="text" class="form-control" placeholder="Or enter Virtual Payment Address (e.g. user@upi)" value="alex@okaxis">
-              </div>
-
-              <button class="btn btn-primary trigger-payment-btn" style="width: 100%;">Pay via UPI <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
+          <!-- Payment Tabs Bar -->
+          <div style="display: flex; border-bottom: 1px solid var(--border-color); background: var(--bg-input); overflow-x: auto;">
+            <div class="pay-tab active" data-target="upi-tab"><i class="fa-solid fa-qrcode" style="color: var(--primary);"></i> UPI / QR Code</div>
+            <div class="pay-tab" data-target="card-tab"><i class="fa-solid fa-credit-card"></i> Credit / Debit Card</div>
+            <div class="pay-tab" data-target="net-tab"><i class="fa-solid fa-building-columns"></i> Net Banking</div>
+            <div class="pay-tab" data-target="wallet-tab"><i class="fa-solid fa-wallet"></i> Wallets</div>
           </div>
 
-          <!-- Card Tab Content -->
-          <div id="card-tab" class="pay-tab-content" style="display: none;">
-            <form onsubmit="event.preventDefault();" style="display: flex; flex-direction: column; gap: 1.2rem; max-width: 500px; margin: 0 auto;">
-              <div class="form-group">
-                <label class="form-label">Cardholder Name</label>
-                <input type="text" class="form-control" value="ALEX MORGAN" required>
-              </div>
+          <div style="padding: 2.2rem;">
+            
+            <!-- UPI Tab Content -->
+            <div id="upi-tab" class="pay-tab-content">
+              <div style="text-align: center; max-width: 440px; margin: 0 auto;">
+                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.4rem;">Scan & Pay via any UPI App</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.4rem;">GPay, PhonePe, Paytm, BHIM, CRED or WhatsApp</p>
 
-              <div class="form-group">
-                <label class="form-label">Card Number</label>
-                <div class="input-wrapper">
-                  <i class="fa-solid fa-credit-card input-icon"></i>
-                  <input type="text" class="form-control" value="4532 •••• •••• 8849" required>
+                <!-- QR Code Box -->
+                <div style="background: white; padding: 1.2rem; border-radius: var(--radius-md); border: 2px dashed var(--primary); display: inline-block; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);">
+                  <img id="upi-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=busticket@booker&pn=BusTicketBooker" alt="UPI QR" style="width: 200px; height: 200px; display: block;">
+                  <span style="font-size: 0.75rem; font-weight: 800; color: var(--secondary); margin-top: 0.6rem; display: block;">SCAN TO PAY NOW</span>
                 </div>
-              </div>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <!-- UPI VPA Direct Input -->
+                <div style="margin-bottom: 1.8rem; text-align: left;">
+                  <label class="form-label" style="font-size: 0.85rem;"><i class="fa-solid fa-at" style="color: var(--primary);"></i> Or Enter Your UPI ID (VPA)</label>
+                  <div class="input-wrapper">
+                    <input type="text" id="upi-vpa-input" class="form-control" placeholder="e.g. 9876543210@paytm / user@okicici" value="alex@okaxis" style="font-weight: 600;">
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary trigger-payment-btn" style="width: 100%; height: 50px; font-size: 1.05rem; box-shadow: 0 4px 14px var(--primary-glow);">
+                  Pay Now & Generate Ticket <i class="fa-solid fa-arrow-right" style="margin-left: 6px;"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Tab Content -->
+            <div id="card-tab" class="pay-tab-content" style="display: none;">
+              <form onsubmit="event.preventDefault();" style="display: flex; flex-direction: column; gap: 1.2rem; max-width: 480px; margin: 0 auto;">
+                
                 <div class="form-group">
-                  <label class="form-label">Expiry (MM/YY)</label>
-                  <input type="text" class="form-control" value="08/29" required>
+                  <label class="form-label"><i class="fa-solid fa-user"></i> Cardholder Name</label>
+                  <input type="text" id="card-name" class="form-control" value="ALEX MORGAN" required style="text-transform: uppercase; font-weight: 600;">
                 </div>
+
                 <div class="form-group">
-                  <label class="form-label">CVV / CVC</label>
-                  <input type="password" class="form-control" value="884" maxlength="3" required>
+                  <label class="form-label"><i class="fa-solid fa-credit-card"></i> Card Number</label>
+                  <div class="input-wrapper">
+                    <input type="text" id="card-number" class="form-control" value="4532 •••• •••• 8849" required style="font-weight: 600;">
+                  </div>
                 </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="form-group">
+                    <label class="form-label"><i class="fa-solid fa-calendar"></i> Expiry (MM/YY)</label>
+                    <input type="text" id="card-expiry" class="form-control" value="08/29" required style="font-weight: 600;">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"><i class="fa-solid fa-key"></i> CVV / CVC</label>
+                    <input type="password" id="card-cvv" class="form-control" value="884" maxlength="4" required style="font-weight: 600;">
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary trigger-payment-btn" style="width: 100%; height: 50px; font-size: 1.05rem; box-shadow: 0 4px 14px var(--primary-glow);">
+                  Authorize Payment <i class="fa-solid fa-lock" style="margin-left: 6px;"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- Net Banking Tab Content -->
+            <div id="net-tab" class="pay-tab-content" style="display: none; text-align: center;">
+              <div style="max-width: 440px; margin: 0 auto;">
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-bottom: 1.2rem;">Select NetBanking Financial Institution</h3>
+                
+                <div class="form-group" style="margin-bottom: 1.8rem; text-align: left;">
+                  <label class="form-label">Popular Indian Banks</label>
+                  <select id="netbanking-select" class="form-control" style="font-weight: 600; padding: 0.8rem;">
+                    <option value="HDFC Bank">HDFC Bank</option>
+                    <option value="ICICI Bank">ICICI Bank</option>
+                    <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                    <option value="Axis Bank">Axis Bank</option>
+                    <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                    <option value="Punjab National Bank">Punjab National Bank</option>
+                    <option value="Bank of Baroda">Bank of Baroda</option>
+                  </select>
+                </div>
+
+                <button type="button" class="btn btn-primary trigger-payment-btn" style="width: 100%; height: 50px;">
+                  Proceed to NetBanking Portal <i class="fa-solid fa-arrow-right"></i>
+                </button>
               </div>
-
-              <button class="btn btn-primary trigger-payment-btn" style="width: 100%;">Confirm & Pay <i class="fa-solid fa-lock"></i></button>
-            </form>
-          </div>
-
-          <!-- Net Banking Tab Content -->
-          <div id="net-tab" class="pay-tab-content" style="display: none; text-align: center;">
-            <div class="form-group" style="max-width: 400px; margin: 0 auto 1.5rem;">
-              <label class="form-label">Select Your Bank</label>
-              <select class="form-control">
-                <option>HDFC Bank</option>
-                <option>ICICI Bank</option>
-                <option>State Bank of India</option>
-                <option>Axis Bank</option>
-                <option>Kotak Mahindra Bank</option>
-              </select>
             </div>
-            <button class="btn btn-primary trigger-payment-btn" style="max-width: 400px; width: 100%;">Pay via NetBanking</button>
-          </div>
 
-          <!-- Wallet Tab Content -->
-          <div id="wallet-tab" class="pay-tab-content" style="display: none; text-align: center;">
-            <div style="padding: 1.5rem; background: var(--primary-light); border-radius: var(--radius-md); max-width: 400px; margin: 0 auto 1.5rem;">
-              <i class="fa-solid fa-wallet" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
-              <h3>BusGo Pro Wallet</h3>
-              <p style="color: var(--text-muted); font-size: 0.9rem;">Available Balance: <strong style="color: var(--success);">₹1,500</strong></p>
+            <!-- Wallet Tab Content -->
+            <div id="wallet-tab" class="pay-tab-content" style="display: none; text-align: center;">
+              <div style="max-width: 440px; margin: 0 auto;">
+                <div style="padding: 1.8rem; background: var(--primary-light); border: 1px solid var(--primary-glow); border-radius: var(--radius-md); margin-bottom: 1.8rem;">
+                  <i class="fa-solid fa-wallet" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0.6rem;"></i>
+                  <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.3rem;">Bus Ticket Booker Express Wallet</h3>
+                  <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+                    Available Cash Balance: <strong style="color: var(--success); font-size: 1.1rem;">₹2,500</strong>
+                  </p>
+                </div>
+
+                <button type="button" class="btn btn-primary trigger-payment-btn" style="width: 100%; height: 50px;">
+                  Deduct from Wallet & Confirm <i class="fa-solid fa-circle-check"></i>
+                </button>
+              </div>
             </div>
-            <button class="btn btn-primary trigger-payment-btn" style="max-width: 400px; width: 100%;">Pay using Wallet Balance</button>
+
           </div>
 
         </div>
+      </main>
 
-      </div>
+      <!-- Right Sidebar: Journey Summary & Fare Breakout -->
+      <aside>
+        <div class="glass-card" style="padding: 1.6rem; border-radius: var(--radius-lg); position: sticky; top: 100px;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+            <i class="fa-solid fa-receipt" style="color: var(--primary);"></i> Journey Summary
+          </h3>
+
+          <!-- Bus & Route Overview -->
+          <div style="margin-bottom: 1.2rem;">
+            <h4 id="sum-bus-name" style="font-size: 1.05rem; font-weight: 800; color: var(--text-dark); margin: 0 0 0.2rem;">IntrCity SmartBus Premium</h4>
+            <p id="sum-operator" style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 0.5rem;">IntrCity SmartBus</p>
+            
+            <div style="background: var(--bg-main); padding: 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.88rem; color: var(--secondary); font-weight: 700; display: flex; align-items: center; justify-content: space-between;">
+              <span id="sum-route">Chennai ➔ Dindigul</span>
+              <span id="sum-time" style="color: var(--primary);">21:30</span>
+            </div>
+          </div>
+
+          <!-- Boarding Stop & Seats -->
+          <div style="font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Boarding Stop:</span>
+              <span id="sum-boarding" style="font-weight: 700; color: var(--text-dark);">Koyambedu Omni Stand</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Selected Seats:</span>
+              <span id="sum-seats" style="font-weight: 800; color: var(--primary);">L4, L5</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Passenger:</span>
+              <span id="sum-passenger-name" style="font-weight: 700; color: var(--text-dark);">Alex Morgan</span>
+            </div>
+          </div>
+
+          <!-- Price Calculation Breakdown -->
+          <div style="font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.6rem;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Original Base Fare:</span>
+              <span id="sum-orig-fare" style="font-weight: 600; text-decoration: line-through; color: var(--text-light);">₹1,600</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--success); font-weight: 700;">
+              <span>Instant Offer Discount:</span>
+              <span id="sum-discount-amt">- ₹350</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">GST & Service Fee:</span>
+              <span style="font-weight: 600; color: var(--success);">FREE</span>
+            </div>
+
+            <div style="border-top: 2px solid var(--border-color); padding-top: 0.8rem; margin-top: 0.4rem; display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="font-size: 1.05rem; font-weight: 800; color: var(--secondary);">Total Paid:</span>
+              <span id="sum-final-fare" style="font-size: 1.45rem; font-weight: 800; color: var(--primary);">₹1,250</span>
+            </div>
+          </div>
+
+        </div>
+      </aside>
 
     </div>
   </section>
 
-  <!-- Payment Processing Modal -->
-  <div id="payment-loader-modal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(11, 19, 43, 0.85); backdrop-filter: blur(10px); z-index: 3000; display: none; align-items: center; justify-content: center; color: white;">
-    <div style="text-align: center;">
-      <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1.5rem;"></i>
-      <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: white;">Processing Payment...</h2>
-      <p style="color: #94A3B8;">Connecting securely to Bank Gateway. Please do not refresh.</p>
+  <!-- Payment Processing Loader Modal -->
+  <div id="payment-loader-modal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(11, 19, 43, 0.88); backdrop-filter: blur(12px); z-index: 3000; display: none; align-items: center; justify-content: center; color: white;">
+    <div style="text-align: center; max-width: 400px; padding: 2rem;">
+      <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 3.8rem; color: var(--primary); margin-bottom: 1.5rem;"></i>
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.6rem; color: white;">Processing Secure Payment...</h2>
+      <p style="color: #CBD5E1; font-size: 0.95rem; line-height: 1.6;">
+        Connecting to Bank Gateway. Please do not close or refresh this page.
+      </p>
     </div>
   </div>
 

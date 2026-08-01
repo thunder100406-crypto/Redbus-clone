@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Available Buses - BusGo Pro</title>
+  <title>Available Buses - Bus Ticket Booker</title>
 
   <!-- Font Awesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -20,12 +20,14 @@
     <div class="container navbar-container">
       <a href="index.html" class="brand-logo">
         <i class="fa-solid fa-bus"></i>
-        BusGo<span>Pro</span>
+        Bus Ticket <span>Booker</span>
       </a>
 
       <div class="nav-links">
         <a href="index.html" class="nav-link">Home</a>
         <a href="search.html" class="nav-link active">Buses</a>
+        <a href="area-buses.html" class="nav-link">Area Buses</a>
+        <a href="route-options.html" class="nav-link">Route Options</a>
         <a href="offers.html" class="nav-link">Offers</a>
         <a href="bookings.html" class="nav-link">My Bookings</a>
       </div>
@@ -50,7 +52,7 @@
   <div style="background: var(--secondary); color: white; padding: 6rem 0 2rem; border-bottom: 1px solid var(--border-color);">
     <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
       <div>
-        <h1 id="search-route-title" style="font-size: 2rem; color: white;">Mumbai ➔ Goa</h1>
+        <h1 id="search-route-title" style="font-size: 2rem; color: white;">Chennai ➔ Dindigul</h1>
         <p id="search-date-title" style="color: #CBD5E1; font-size: 0.95rem;">Date: 2026-08-01</p>
       </div>
 
@@ -79,7 +81,7 @@
               <input type="checkbox" id="filter-ac" checked> AC Buses
             </label>
             <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
-              <input type="checkbox" id="filter-nonac"> Non-AC Buses
+              <input type="checkbox" id="filter-nonac" checked> Non-AC Buses
             </label>
             <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
               <input type="checkbox" id="filter-sleeper"> Sleeper Coaches
@@ -91,28 +93,32 @@
         <div style="margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.4rem;">
             <span style="color: var(--text-muted); font-weight: 600;">MAX PRICE</span>
-            <span id="price-slider-value" style="font-weight: 800; color: var(--primary);">₹2000</span>
+            <span id="price-slider-value" style="font-weight: 800; color: var(--primary);">₹4500</span>
           </div>
-          <input type="range" id="price-range-slider" min="400" max="2500" step="50" value="2000" style="width: 100%; accent-color: var(--primary);">
+          <input type="range" id="price-range-slider" min="400" max="4500" step="50" value="4500" style="width: 100%; accent-color: var(--primary);">
         </div>
 
         <!-- Operators -->
         <div>
           <h4 style="font-size: 0.9rem; margin-bottom: 0.8rem; color: var(--text-muted);">TOP OPERATORS</h4>
           <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
+            <label><input type="checkbox" checked> National Travels CHN</label>
             <label><input type="checkbox" checked> IntrCity SmartBus</label>
-            <label><input type="checkbox" checked> VRL Travels</label>
-            <label><input type="checkbox" checked> Zingbus</label>
-            <label><input type="checkbox" checked> KSRTC</label>
+            <label><input type="checkbox" checked> Vignesh TAT</label>
+            <label><input type="checkbox" checked> ACLS Navigator</label>
+            <label><input type="checkbox" checked> Suhara Travels</label>
           </div>
         </div>
       </aside>
 
       <!-- Results Area -->
       <main>
+        <!-- Route Overview Banner -->
+        <div id="route-overview-banner"></div>
+
         <!-- Top Toolbar -->
         <div class="glass-card" style="padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-          <span id="buses-count" style="font-weight: 700; color: var(--text-muted);">5 Buses Found</span>
+          <span id="buses-count" style="font-weight: 700; color: var(--text-muted);">Buses Found</span>
 
           <div style="display: flex; align-items: center; gap: 0.8rem;">
             <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Sort By:</span>
@@ -129,6 +135,9 @@
         <div id="bus-results-container">
           <!-- Populated by search.js -->
         </div>
+
+        <!-- Route Booking Guide Container -->
+        <div id="route-booking-guide"></div>
       </main>
 
     </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Select Seats - BusGo Pro</title>
+  <title>Select Seats - Bus Ticket Booker</title>
 
   <!-- Font Awesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -28,7 +28,7 @@
     <div class="container navbar-container">
       <a href="index.html" class="brand-logo">
         <i class="fa-solid fa-bus"></i>
-        BusGo<span>Pro</span>
+        Bus Ticket <span>Booker</span>
       </a>
 
       <div class="nav-links">
@@ -134,9 +134,17 @@
             </select>
           </div>
 
-          <div style="border-top: 1px dashed var(--border-color); padding-top: 0.8rem; display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800;">
-            <span>Total Amount:</span>
-            <span id="total-seat-price" style="color: var(--primary);">₹0</span>
+          <div style="border-top: 1px dashed var(--border-color); padding-top: 0.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="font-size: 1.1rem; font-weight: 800;">Total Amount:</span>
+              <div style="text-align: right;">
+                <span id="original-seat-price" style="font-size: 0.9rem; color: var(--text-light); text-decoration: line-through; margin-right: 0.4rem; display: none;"></span>
+                <span id="total-seat-price" style="font-size: 1.4rem; font-weight: 800; color: var(--primary);">₹0</span>
+              </div>
+            </div>
+            <div style="text-align: right; margin-top: 0.2rem;">
+              <span id="seat-discount-savings" class="badge badge-success" style="font-size: 0.72rem; padding: 0.15rem 0.5rem; display: none;">Saved ₹0!</span>
+            </div>
           </div>
         </div>
 

@@ -1,0 +1,203 @@
+{
+  "routes": [
+    {
+      "id": "RTE-CAB-01",
+      "from": "Pudukkottai",
+      "via": null,
+      "to": "Kodaikanal",
+      "title": "Direct Cab",
+      "type": "Direct Cab",
+      "badge": "RECOMMENDED",
+      "badgeClass": "badge-primary",
+      "approxTime": "5h 50m",
+      "price": 4300,
+      "priceText": "₹4,300",
+      "mode": "Private Cab / SUV",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Kodaikanal", "mode": "Private AC Cab", "duration": "5h 50m", "distance": "215 km" }
+      ],
+      "btnText": "BOOK CAB",
+      "btnClass": "btn-primary"
+    },
+    {
+      "id": "RTE-TPJ-01",
+      "from": "Pudukkottai",
+      "via": "Tiruchirappalli",
+      "to": "Kodaikanal",
+      "title": "Via Tiruchirappalli (Express Bus + Cab)",
+      "type": "Via Tiruchirappalli",
+      "badge": "CHEAPEST",
+      "badgeClass": "badge-success",
+      "approxTime": "5h 57m",
+      "price": 664,
+      "priceText": "₹664",
+      "mode": "State Express + Connecting Bus",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Tiruchirappalli", "mode": "TNSTC Express Bus", "duration": "1h 15m", "fare": "₹64" },
+        { "from": "Tiruchirappalli", "to": "Kodaikanal", "mode": "Direct Hill Bus", "duration": "4h 42m", "fare": "₹600" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    },
+    {
+      "id": "RTE-TPJ-02",
+      "from": "Pudukkottai",
+      "via": "Tiruchirappalli",
+      "to": "Kodaikanal",
+      "title": "Via Tiruchirappalli (Fastest Route)",
+      "type": "Via Tiruchirappalli",
+      "badge": "FASTEST",
+      "badgeClass": "badge-warning",
+      "approxTime": "5h 29m",
+      "price": 2390,
+      "priceText": "₹2,390",
+      "mode": "Express Bus + Shared Taxi",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Tiruchirappalli", "mode": "AC Sleeper Bus", "duration": "1h 00m", "fare": "₹390" },
+        { "from": "Tiruchirappalli", "to": "Kodaikanal", "mode": "Connecting Hill Taxi", "duration": "4h 29m", "fare": "₹2,000" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    },
+    {
+      "id": "RTE-TPJ-03",
+      "from": "Pudukkottai",
+      "via": "Tiruchirappalli",
+      "to": "Kodaikanal",
+      "title": "Via Tiruchirappalli Standard Route",
+      "type": "Via Tiruchirappalli",
+      "badge": null,
+      "badgeClass": "",
+      "approxTime": "5h 57m",
+      "price": 899,
+      "priceText": "₹899",
+      "mode": "Multi-Axle AC Volvo Bus",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Tiruchirappalli", "mode": "SETC AC Bus", "duration": "1h 15m", "fare": "₹199" },
+        { "from": "Tiruchirappalli", "to": "Kodaikanal", "mode": "Volvo Semi-Sleeper", "duration": "4h 42m", "fare": "₹700" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    },
+    {
+      "id": "RTE-MDU-01",
+      "from": "Pudukkottai",
+      "via": "Madurai",
+      "to": "Kodaikanal",
+      "title": "Via Madurai (Scenic Highway)",
+      "type": "Via Madurai",
+      "badge": "POPULAR",
+      "badgeClass": "badge-primary",
+      "approxTime": "5h 40m",
+      "price": 0,
+      "priceText": "On Demand",
+      "mode": "Flexible Bus / Intercity Taxi",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Madurai", "mode": "Express Bus", "duration": "2h 10m", "fare": "₹120" },
+        { "from": "Madurai", "to": "Kodaikanal", "mode": "Hill Taxi / Mini Bus", "duration": "3h 30m", "fare": "On Demand" }
+      ],
+      "btnText": "Request Cab",
+      "btnClass": "btn-secondary"
+    },
+    {
+      "id": "RTE-KRR-01",
+      "from": "Pudukkottai",
+      "via": "Karur",
+      "to": "Kodaikanal",
+      "title": "Via Karur (Option A)",
+      "type": "Via Karur",
+      "badge": null,
+      "badgeClass": "",
+      "approxTime": "7h 21m",
+      "price": 1535,
+      "priceText": "₹1,535",
+      "mode": "Connecting State Transport",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Karur", "mode": "Express Bus", "duration": "2h 45m", "fare": "₹235" },
+        { "from": "Karur", "to": "Kodaikanal", "mode": "Kodaikanal Deluxe Bus", "duration": "4h 36m", "fare": "₹1,300" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    },
+    {
+      "id": "RTE-KRR-02",
+      "from": "Pudukkottai",
+      "via": "Karur",
+      "to": "Kodaikanal",
+      "title": "Via Karur (Option B)",
+      "type": "Via Karur",
+      "badge": null,
+      "badgeClass": "",
+      "approxTime": "7h 50m",
+      "price": 1690,
+      "priceText": "₹1,690",
+      "mode": "Comfort Sleeper",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Karur", "mode": "AC Seater", "duration": "2h 50m", "fare": "₹290" },
+        { "from": "Karur", "to": "Kodaikanal", "mode": "Sleeper Bus", "duration": "5h 00m", "fare": "₹1,400" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    },
+    {
+      "id": "RTE-NMK-01",
+      "from": "Pudukkottai",
+      "via": "Namakkal",
+      "to": "Kodaikanal",
+      "title": "Via Namakkal (Option A)",
+      "type": "Via Namakkal",
+      "badge": null,
+      "badgeClass": "",
+      "approxTime": "8h 7m",
+      "price": 2039,
+      "priceText": "₹2,039",
+      "mode": "Express + Hill Cruiser",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Namakkal", "mode": "Super Fast Bus", "duration": "3h 15m", "fare": "₹339" },
+        { "from": "Namakkal", "to": "Kodaikanal", "mode": "Intercity Taxi", "duration": "4h 52m", "fare": "₹1,700" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    },
+    {
+      "id": "RTE-NMK-02",
+      "from": "Pudukkottai",
+      "via": "Namakkal",
+      "to": "Kodaikanal",
+      "title": "Via Namakkal (Option B)",
+      "type": "Via Namakkal",
+      "badge": null,
+      "badgeClass": "",
+      "approxTime": "8h 34m",
+      "price": 1775,
+      "priceText": "₹1,775",
+      "mode": "Standard Connecting Bus",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Namakkal", "mode": "Express Bus", "duration": "3h 30m", "fare": "₹275" },
+        { "from": "Namakkal", "to": "Kodaikanal", "mode": "TNSTC Hill Bus", "duration": "5h 04m", "fare": "₹1,500" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    },
+    {
+      "id": "RTE-DPM-01",
+      "from": "Pudukkottai",
+      "via": "Dharapuram",
+      "to": "Kodaikanal",
+      "title": "Via Dharapuram",
+      "type": "Via Dharapuram",
+      "badge": null,
+      "badgeClass": "",
+      "approxTime": "11h 36m",
+      "price": 3621,
+      "priceText": "₹3,621",
+      "mode": "Extended Circuit Transport",
+      "legs": [
+        { "from": "Pudukkottai", "to": "Dharapuram", "mode": "State Bus", "duration": "5h 30m", "fare": "₹621" },
+        { "from": "Dharapuram", "to": "Kodaikanal", "mode": "Private Cab / Bus", "duration": "6h 06m", "fare": "₹3,000" }
+      ],
+      "btnText": "View Details",
+      "btnClass": "btn-outline"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Passenger Details - BusGo Pro</title>
+  <title>Passenger Details - Bus Ticket Booker</title>
 
   <!-- Font Awesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -20,7 +20,7 @@
     <div class="container navbar-container">
       <a href="index.html" class="brand-logo">
         <i class="fa-solid fa-bus"></i>
-        BusGo<span>Pro</span>
+        Bus Ticket <span>Booker</span>
       </a>
 
       <div class="nav-actions">
@@ -68,7 +68,7 @@
               <label class="form-label">Email Address</label>
               <div class="input-wrapper">
                 <i class="fa-solid fa-at input-icon"></i>
-                <input type="email" id="contact-email" class="form-control" value="alex.morgan@busgo.pro" required>
+                <input type="email" id="contact-email" class="form-control" value="alex.morgan@busticketbooker.com" required>
               </div>
             </div>
 
@@ -89,7 +89,7 @@
           </h3>
 
           <div style="display: flex; gap: 0.8rem; margin-bottom: 1rem;">
-            <input type="text" id="coupon-input" class="form-control" placeholder="Enter Code e.g. BUSGO20" style="text-transform: uppercase;">
+            <input type="text" id="coupon-input" class="form-control" placeholder="Enter Code e.g. BOOKER20" style="text-transform: uppercase;">
             <button type="button" id="apply-coupon-btn" class="btn btn-secondary">Apply</button>
           </div>
 
@@ -187,9 +187,9 @@
       if (couponBtn) {
         couponBtn.addEventListener("click", () => {
           const code = couponInput.value.trim().toUpperCase();
-          if (code === "BUSGO20") {
+          if (code === "BOOKER20" || code === "BUSGO20") {
             discount = Math.round(basePrice * 0.20);
-            couponMsg.textContent = "Coupon 'BUSGO20' Applied! 20% discount saved.";
+            couponMsg.textContent = "Coupon '" + code + "' Applied! 20% discount saved.";
             showToast("20% Discount Applied!", "success");
           } else if (code === "FESTIVE300") {
             discount = 300;

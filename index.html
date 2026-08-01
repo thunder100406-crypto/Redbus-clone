@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BusGo Pro - Premium Bus Ticket Booking Platform</title>
+  <title>Bus Ticket Booker - Premium Bus Ticket Booking Platform</title>
 
   <!-- PWA & Meta Tags -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#E63946">
-  <meta name="description" content="Book intercity bus tickets online with luxury seating, live tracking, instant refunds, and top operators. Experience BusGo Pro.">
+  <meta name="description" content="Book intercity bus tickets online with luxury seating, live tracking, instant refunds, and top operators. Experience Bus Ticket Booker.">
 
   <!-- Font Awesome Icons & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -29,12 +29,16 @@
     <div class="container navbar-container">
       <a href="index.html" class="brand-logo">
         <i class="fa-solid fa-bus"></i>
-        BusGo<span>Pro</span>
+        Bus Ticket <span>Booker</span>
       </a>
 
       <div class="nav-links">
         <a href="index.html" class="nav-link active">Home</a>
         <a href="search.html" class="nav-link">Buses</a>
+        <a href="all-buses.html" class="nav-link"><i class="fa-solid fa-bus-simple"></i> All Buses TN</a>
+        <a href="area-buses.html" class="nav-link"><i class="fa-solid fa-location-crosshairs"></i> Area Buses</a>
+        <a href="route-options.html" class="nav-link"><i class="fa-solid fa-route"></i> Route Options</a>
+        <a href="bus-location.html" class="nav-link"><i class="fa-solid fa-location-dot"></i> Live Location</a>
         <a href="offers.html" class="nav-link">Offers</a>
         <a href="bookings.html" class="nav-link">My Bookings</a>
         <a href="about.html" class="nav-link">About Us</a>
@@ -92,7 +96,7 @@
           <div class="form-group">
             <label class="form-label" style="color: #E2E8F0;"><i class="fa-solid fa-location-dot"></i> From City</label>
             <div class="input-wrapper">
-              <input type="text" id="from-city-input" name="from" class="form-control" placeholder="e.g. Mumbai" value="Mumbai" required autocomplete="off" style="background: rgba(255,255,255,0.9); color: #0F172A; font-weight: 600;">
+              <input type="text" id="from-city-input" name="from" class="form-control" placeholder="e.g. Chennai" value="Chennai" required autocomplete="off" style="background: rgba(255,255,255,0.9); color: #0F172A; font-weight: 600;">
             </div>
           </div>
 
@@ -105,7 +109,7 @@
           <div class="form-group">
             <label class="form-label" style="color: #E2E8F0;"><i class="fa-solid fa-location-crosshairs"></i> To City</label>
             <div class="input-wrapper">
-              <input type="text" id="to-city-input" name="to" class="form-control" placeholder="e.g. Goa" value="Goa" required autocomplete="off" style="background: rgba(255,255,255,0.9); color: #0F172A; font-weight: 600;">
+              <input type="text" id="to-city-input" name="to" class="form-control" placeholder="e.g. Dindigul" value="Dindigul" required autocomplete="off" style="background: rgba(255,255,255,0.9); color: #0F172A; font-weight: 600;">
               <button type="button" class="voice-search-btn" title="Voice Search" style="position: absolute; right: 10px; color: var(--primary); font-size: 1.1rem;"><i class="fa-solid fa-microphone"></i></button>
             </div>
           </div>
@@ -158,6 +162,88 @@
     </div>
   </section>
 
+  <!-- Buses Available in Your Area Showcase Section -->
+  <section style="padding: 4.5rem 0; background: linear-gradient(180deg, var(--bg-main) 0%, rgba(29, 53, 87, 0.03) 100%); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.2rem;">
+        <div>
+          <span class="badge badge-primary" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-location-crosshairs"></i> Live Area Finder</span>
+          <h2 style="font-size: 2.2rem; color: var(--text-dark);">Which Buses Are Available in Your Area?</h2>
+          <p style="color: var(--text-muted); font-size: 0.98rem; margin-top: 0.3rem;">
+            Select your city & local area boarding stop to see live departing buses & pickup timings.
+          </p>
+        </div>
+        <a href="area-buses.html" class="btn btn-primary">
+          <i class="fa-solid fa-compass"></i> Open Area Bus Finder <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Interactive Area Grid Showcase Card -->
+      <div class="glass-card" style="padding: 2.2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+          
+          <!-- Chennai Area Hub -->
+          <div style="background: var(--bg-card); padding: 1.4rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: transform 0.3s ease;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem;">
+              <span class="badge badge-primary"><i class="fa-solid fa-city"></i> Chennai Hub</span>
+              <span style="font-size: 0.78rem; font-weight: 700; color: var(--success);">45+ Buses Active</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem;">Koyambedu & Guindy</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              Major stops: Koyambedu Omni Terminus, Guindy Metro, Tambaram MEPZ, Porur Toll.
+            </p>
+            <a href="area-buses.html?city=Chennai&area=Koyambedu" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">
+              View Chennai Area Buses <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+
+          <!-- Dindigul Area Hub -->
+          <div style="background: var(--bg-card); padding: 1.4rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: transform 0.3s ease;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem;">
+              <span class="badge badge-warning"><i class="fa-solid fa-route"></i> Dindigul Hub</span>
+              <span style="font-size: 0.78rem; font-weight: 700; color: var(--success);">34+ Buses Active</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem;">Bus Stand & Bypass</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              Major stops: Dindigul Central Bus Stand, Palani Road Bypass, Thadikombu.
+            </p>
+            <a href="area-buses.html?city=Dindigul&area=Bypass" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">
+              View Dindigul Area Buses <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+
+          <!-- Bengaluru Area Hub -->
+          <div style="background: var(--bg-card); padding: 1.4rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: transform 0.3s ease;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem;">
+              <span class="badge badge-success"><i class="fa-solid fa-bus"></i> Bengaluru Hub</span>
+              <span style="font-size: 0.78rem; font-weight: 700; color: var(--success);">60+ Buses Active</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem;">Majestic & Silk Board</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              Major stops: Kempegowda (Majestic), Silk Board, Madiwala, Electronic City.
+            </p>
+            <a href="area-buses.html?city=Bengaluru&area=Majestic" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">
+              View Bengaluru Area Buses <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Quick Area Selector Pills Bar -->
+        <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-main); padding: 1rem 1.4rem; border-radius: var(--radius-md); flex-wrap: wrap; gap: 1rem; border: 1px solid var(--border-color);">
+          <div style="display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 0.9rem; color: var(--text-dark);">
+            <i class="fa-solid fa-crosshairs" style="color: var(--primary);"></i>
+            <span>Or Detect Your Nearby Area Automatically:</span>
+          </div>
+          <a href="area-buses.html?autoDetect=true" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-location-arrow"></i> Detect My Current Location
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- Popular Offers & Coupons (Swiper Slider) -->
   <section style="padding: 5rem 0; background: var(--bg-main);">
     <div class="container">
@@ -189,16 +275,19 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem;">
         
-        <!-- Route 1 -->
-        <a href="search.html?from=Mumbai&to=Goa" class="glass-card tilt-card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.2rem; text-decoration: none;">
-          <div style="width: 55px; height: 55px; border-radius: var(--radius-md); background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
-            <i class="fa-solid fa-route"></i>
+        <!-- Popular Route: Chennai ➔ Dindigul -->
+        <a href="search.html?from=Chennai&to=Dindigul" class="glass-card tilt-card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.2rem; text-decoration: none; border: 1px solid var(--primary-light);">
+          <div style="width: 55px; height: 55px; border-radius: var(--radius-md); background: rgba(230, 57, 70, 0.15); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+            <i class="fa-solid fa-bus"></i>
           </div>
           <div style="flex: 1;">
-            <h4 style="font-size: 1.1rem; margin-bottom: 0.2rem;">Mumbai ➔ Goa</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">35+ Buses Daily • From ₹650</p>
+            <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.1rem;">
+              <h4 style="font-size: 1.1rem; margin: 0;">Chennai ➔ Dindigul</h4>
+              <span class="badge badge-primary" style="font-size: 0.65rem;">Top Route</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">59+ Buses Daily • From ₹449</p>
           </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-light);"></i>
+          <i class="fa-solid fa-chevron-right" style="color: var(--primary);"></i>
         </a>
 
         <!-- Route 2 -->
@@ -336,7 +425,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="brand-logo" style="color: white;">
-            <i class="fa-solid fa-bus"></i> BusGo<span style="color: var(--primary);">Pro</span>
+            <i class="fa-solid fa-bus"></i> Bus Ticket <span style="color: var(--primary);">Booker</span>
           </a>
           <p>India's premium bus ticket booking platform with real-time tracking, luxury fleet selection, and 24/7 travel concierge.</p>
         </div>
@@ -369,7 +458,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 BusGo Pro Inc. All Rights Reserved.</p>
+        <p>© 2026 Bus Ticket Booker Inc. All Rights Reserved.</p>
         <div class="social-links">
           <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
